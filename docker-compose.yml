@@ -1,0 +1,16 @@
+services:
+  api:
+    build: ./api
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?générer avec openssl rand -hex 32}
+      NODE_ENV: development
+    ports: ["8080:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Analyse statique de l'APK (http://localhost:8000)
+  mobsf:
+    image: opensecurity/mobile-security-framework-mobsf:latest
+    profiles: ["mobsf"]
+    ports: ["8000:8000"]
